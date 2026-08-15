@@ -38,9 +38,9 @@ const product = async ({ params }) => {
                   </h1>
                 </div>
               </div>
-              <div className="text-[12px] text-[#E7F3FF] rounded-lg border border-white/10 bg-white/5 w-15 py-2 px-2 inline-flex items-center gap-2">
+              <div className="text-[12px] text-[#E7F3FF] rounded-lg border border-white/10 bg-white/5 w-20 py-2 px-2 inline-flex items-center gap-2">
                 <FiStar className="h-4 w-4 text-yellow-300" />
-                <span className="">{productData.rating?.rate} / 5</span>
+                <span>{productData.rating?.rate} / 5</span>
               </div>
 
               <div className="rounded-lg border border-white/10 bg-[#081a27]/90 p-5 text-sm text-[#B7C9D5]">

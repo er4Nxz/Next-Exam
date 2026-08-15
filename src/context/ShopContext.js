@@ -13,6 +13,7 @@ const ShopContext = ({ children }) => {
   const [filteredProducts, setFilteredProducts] = useState([]);
   const [categories, setCategories] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState("all");
+  const [searchTerm, setSearchTerm] = useState("");
 
   const getUserCart = async () => {
     let response = await fetch("http://localhost:3001/userCart");
@@ -27,7 +28,9 @@ const ShopContext = ({ children }) => {
     setFilteredProducts(json || []);
     setCategories([
       "all",
-      ...Array.from(new Set((json || []).map((item) => item.category))),
+      ...json
+        .map((item) => item.category)
+        .filter((category, index, array) => array.indexOf(category) === index),
     ]);
   };
 
@@ -52,14 +55,23 @@ const ShopContext = ({ children }) => {
   };
 
   useEffect(() => {
-    if (selectedCategory === "all") {
-      setFilteredProducts(products);
-    } else {
-      setFilteredProducts(
-        products.filter((item) => item.category === selectedCategory),
-      );
-    }
-  }, [products, selectedCategory]);
+    const normalizedSearch = searchTerm.trim().toLowerCase();
+
+    const byCategory =
+      selectedCategory === "all"
+        ? products
+        : products.filter((item) => item.category === selectedCategory);
+
+    const bySearch = !normalizedSearch.length
+      ? byCategory
+      : byCategory.filter((item) => {
+          const title = item.title?.toLowerCase() || "";
+
+          return title.includes(normalizedSearch);
+        });
+
+    setFilteredProducts(bySearch);
+  }, [products, selectedCategory, searchTerm]);
 
   return (
     <>
@@ -73,6 +85,8 @@ const ShopContext = ({ children }) => {
           categories,
           selectedCategory,
           setSelectedCategory,
+          searchTerm,
+          setSearchTerm,
         }}
       >
         {children}

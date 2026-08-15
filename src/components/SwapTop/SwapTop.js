@@ -10,7 +10,7 @@ const SwapTop = () => {
       setVisible(window.scrollY > 100);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);   
   }, []);
 
   const scrollTop = () => window.scrollTo({ top: 0 });
