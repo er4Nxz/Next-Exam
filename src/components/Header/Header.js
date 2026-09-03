@@ -16,6 +16,7 @@ const Header = () => {
       href: "/user-cart",
       label: `Cart${userCart.length > 0 ? ` (${userCart.length})` : ""}`,
     },
+    { href: "/auth", label: "Login / Register" },
   ];
 
   return (
